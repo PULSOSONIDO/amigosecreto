@@ -3,158 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Echeverria Secreto</title>
+<title>Secret Santa · Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1f3a5f;--cream:#f3e6c4;--red:#b3342b;--green:#2f5d46;--gold:#f1c24b;--ink:#2a2118}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;overflow-x:hidden;font:21px 'Patrick Hand',cursive;color:var(--ink);background:linear-gradient(#17304f,#1f3a5f 55%,#2b4d77)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.flake{position:fixed;top:-10px;background:#fff;border-radius:50%;opacity:.85;animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
-h1{font:clamp(44px,9vw,84px) 'Caveat Brush',cursive;color:var(--cream);text-align:center;margin:28px 12px 0;text-shadow:4px 4px 0 var(--red);transform:rotate(-2deg)}
-.sub{text-align:center;color:var(--cream);margin:6px 12px 0}
-.tree{display:block;width:min(340px,80vw);margin:0 auto;position:relative;z-index:1}
-.hill{position:relative;background:var(--cream);border-top:4px solid var(--ink);border-radius:50% 50% 0 0/70px 70px 0 0;margin-top:-34px;padding:70px 12px 50px}
-.hill p{text-align:center;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 10px;max-width:960px;margin:auto}
-.gift{background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);padding:4px;line-height:1.05}
-.gift svg{display:block;margin:0 auto 4px;transition:transform .2s}
-.gift:hover svg,.gift:focus-visible svg{transform:translateY(-8px) rotate(-6deg)}
-.gift:focus-visible{outline:3px dashed var(--red);outline-offset:2px}
-.modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(23,48,79,.8);padding:16px}
-.modal.on{display:grid}
-.card{background:var(--cream);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--red);max-width:420px;width:100%;padding:26px 22px;text-align:center;position:relative;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
-.card::before{content:"";position:absolute;inset:7px;border:2px dashed var(--green);pointer-events:none}
-@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
-.card h2{font:38px 'Caveat Brush',cursive;margin:0 0 6px;color:var(--red)}
-.who{font:clamp(40px,10vw,56px) 'Caveat Brush',cursive;line-height:1;margin:6px 0 14px;color:var(--green)}
-.lbl{font-size:18px;color:var(--red);margin:10px 0 0}
-.code{font:54px 'Caveat Brush',cursive;letter-spacing:6px;background:var(--navy);color:var(--gold);border:3px solid var(--ink);padding:4px 10px;display:inline-block;margin:10px 0}
-input{font:inherit;font-size:30px;text-align:center;text-transform:uppercase;width:170px;border:3px solid var(--ink);background:#fff8e4;padding:6px}
-.btn{font:inherit;font-size:22px;background:var(--red);color:var(--cream);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 20px;cursor:pointer;margin-top:12px}
-.btn:active{transform:translate(3px,3px);box-shadow:none}
-.x{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;display:block;margin:14px auto 0;color:var(--ink)}
-.err{color:var(--red);margin:8px 0 0}
-.card{max-height:92vh;overflow:auto}
-.sep{border:0;border-top:3px dashed var(--green);margin:18px 0 8px}
-.card h3{font:28px 'Caveat Brush',cursive;margin:0;color:var(--navy)}
-.card small{display:block;margin-bottom:6px}
-textarea{font:inherit;font-size:19px;width:100%;height:64px;border:3px solid var(--ink);background:#fff8e4;padding:6px;resize:none;text-align:left;margin-bottom:6px}
-.ok{color:var(--green);margin:8px 0 0}
-@media (prefers-reduced-motion:reduce){.flake,.card{animation:none}}
+body{margin:0;font:19px 'Patrick Hand',cursive;color:var(--ink);background:var(--navy);padding:16px}
+.wrap{max-width:1000px;margin:auto;background:var(--cream);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:20px}
+h1{font:48px 'Caveat Brush',cursive;margin:0;color:var(--red)}
+.warn{background:var(--gold);border:2px solid var(--ink);padding:6px 10px;margin:8px 0 14px;font-size:17px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;background:var(--green);color:var(--cream);border:3px solid var(--ink);padding:4px 14px;cursor:pointer}
+button.on{background:var(--red)}
+button.s{padding:2px 10px;font-size:16px;background:var(--navy)}
+button.d{background:var(--red)}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:2px dashed #b9a97f;padding:6px 4px;text-align:left;vertical-align:middle}
+input,select,textarea{font:inherit;width:100%;border:2px solid var(--ink);background:#fff8e4;padding:4px 6px}
+.bad td{background:#f1c1b8}
+.ok{color:var(--green)}.er{color:var(--red)}
+.code{font:28px 'Caveat Brush',cursive;letter-spacing:3px;color:var(--navy)}
+textarea{height:120px}
+.f{display:flex;gap:4px}
 </style>
 </head>
 <body>
-<h1>Echeverría Secreto</h1>
-<p class="sub">Toca tu regalo para entrar</p>
-
-<svg class="tree" viewBox="0 0 300 330" aria-hidden="true">
-  <g stroke="#2a2118" stroke-width="4" stroke-linejoin="round">
-    <rect x="128" y="276" width="44" height="40" fill="#7a4a2a"/>
-    <path d="M150 150 L38 288 H262 Z" fill="#2f5d46"/>
-    <path d="M150 90 L58 205 H242 Z" fill="#3a6b52"/>
-    <path d="M150 30 L78 128 H222 Z" fill="#2f5d46"/>
-    <path d="M150 30 L124 66 Q150 78 176 66 Z" fill="#f3e6c4"/>
-    <path d="M110 130 Q150 150 190 130 L200 148 Q150 168 100 148 Z" fill="#f3e6c4" stroke-width="3"/>
-    <path d="M75 215 Q150 240 225 215 L238 238 Q150 262 62 238 Z" fill="#f3e6c4" stroke-width="3"/>
-    <path d="M150 6 l8 18 19 1-15 12 5 19-17-10-17 10 5-19-15-12 19-1z" fill="#f1c24b"/>
-  </g>
-  <g stroke="#2a2118" stroke-width="2.5">
-    <circle cx="125" cy="100" r="7" fill="#b3342b"/><circle cx="170" cy="115" r="7" fill="#f1c24b"/>
-    <circle cx="105" cy="170" r="8" fill="#f1c24b"/><circle cx="150" cy="180" r="8" fill="#b3342b"/>
-    <circle cx="198" cy="175" r="8" fill="#f3e6c4"/><circle cx="85" cy="258" r="9" fill="#b3342b"/>
-    <circle cx="140" cy="268" r="9" fill="#f1c24b"/><circle cx="205" cy="262" r="9" fill="#f3e6c4"/>
-    <circle cx="240" cy="276" r="8" fill="#b3342b"/>
-  </g>
-</svg>
-
-<main class="hill">
-  <p id="msg">Cargando regalos…</p>
-  <div class="grid" id="grid"></div>
-</main>
-
-<div class="modal" id="modal"><div class="card" id="box"></div></div>
+<div class="wrap">
+  <h1>Secret Santa · Admin</h1>
+  <div class="warn">⚠️ Este archivo lleva tu service_role key. Úsalo solo en tu computador y nunca lo subas ni lo compartas.</div>
+  <nav id="nav"></nav>
+  <div id="view">Cargando…</div>
+</div>
 
 <script>
-// ====== PEGA AQUÍ TUS DATOS DE SUPABASE (Project Settings > API) ======
+// ====== PEGA AQUÍ TUS DATOS DE SUPABASE ======
 const SUPA_URL = 'https://nfjctriavfbilzmhzknj.supabase.co';
-const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mamN0cmlhdmZiaWx6bWh6a25qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MDUyMTIsImV4cCI6MjEwOTM4MTIxMn0.iRtesk-A6bPsKRb7jwjDICOReYNGasOo4Vefa1b4b0U';
-// =======================================================================
+const SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mamN0cmlhdmZiaWx6bWh6a25qIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzgwNTIxMiwiZXhwIjoyMTA5MzgxMjEyfQ.y0VrnP8Tuq66GZ7u7xXpV5OeCBrXxjp8oOCNfg3wu5g';
+// =============================================
 
-const rpc = (fn, body) => fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`, {
-  method: 'POST',
-  headers: {apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json'},
-  body: JSON.stringify(body || {})
-}).then(r => r.json());
-
+const H = {apikey: SERVICE_KEY, Authorization: 'Bearer ' + SERVICE_KEY, 'Content-Type': 'application/json'};
+const q = (path, method = 'GET', body) => fetch(`${SUPA_URL}/rest/v1/${path}`, {method, headers: H, body: body && JSON.stringify(body)})
+  .then(r => r.text()).then(t => t ? JSON.parse(t) : null);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
-const COLORS = [['#b3342b','#f3e6c4'],['#2f5d46','#f1c24b'],['#f3e6c4','#b3342b'],['#1f3a5f','#f1c24b'],['#f1c24b','#b3342b'],['#3a6b52','#f3e6c4']];
 
-const giftSVG = (i) => { const [c, r] = COLORS[i % COLORS.length];
-  return `<svg viewBox="0 0 80 80" width="78" aria-hidden="true"><g stroke="#2a2118" stroke-width="3" stroke-linejoin="round">
-  <rect x="10" y="32" width="60" height="42" rx="3" fill="${c}"/><rect x="6" y="22" width="68" height="14" rx="3" fill="${c}"/>
-  <rect x="34" y="22" width="12" height="52" fill="${r}"/>
-  <path d="M40 22C26 0 10 10 26 22ZM40 22C54 0 70 10 54 22Z" fill="${r}"/></g></svg>`; };
+let P = [], G = {}, tab = 'people', note = '';
+const TABS = {people: 'Participantes', assign: 'Asignaciones', codes: 'Códigos', quiz: 'Preguntas', rank: 'Puntos', qrs: 'QR'};
+let Q = [], R = [], K = [];
 
-// nieve
-for (let i = 0; i < 45; i++) { const f = document.createElement('i'); f.className = 'flake';
-  const s = 2 + Math.random() * 4; f.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*10}s;animation-delay:-${Math.random()*14}s`;
-  document.body.appendChild(f); }
-
-async function init() {
-  try {
-    const names = await rpc('get_names');
-    if (!Array.isArray(names)) throw 0;
-    $('msg').textContent = names.length ? 'Solo abre el tuyo 🎁' : 'Todavía no hay participantes.';
-    $('grid').innerHTML = names.map((n, i) => `<button class="gift" data-id="${n.pid}" data-n="${esc(n.pname)}">${giftSVG(i)}${esc(n.pname)}</button>`).join('');
-  } catch (e) { $('msg').textContent = 'No se pudo cargar. Revisa la URL y la anon key.'; }
+async function load() {
+  const r = await q('participants?select=*&order=id');
+  if (!Array.isArray(r)) { $('view').textContent = 'Error al conectar. Revisa la URL y la service_role key.'; return; }
+  [Q, R, K] = await Promise.all([q('questions?select=*&order=id'), q('rpc/g_ranking', 'POST', {}), q('qr?select=*&order=n')]);
+  if (![Q, R, K].every(Array.isArray)) { $('view').textContent = 'Falta ejecutar juego.sql en Supabase.'; return; }
+  P = r; G = {}; P.forEach(p => G[p.id] = p.gives_to); render();
 }
-$('grid').onclick = e => { const b = e.target.closest('.gift'); if (b) enter(+b.dataset.id, b.dataset.n); };
-
-const open = html => { $('box').innerHTML = html + '<button class="x" onclick="closeM()">cerrar</button>'; $('modal').classList.add('on'); };
-const closeM = () => $('modal').classList.remove('on');
-$('modal').onclick = e => { if (e.target.id === 'modal') closeM(); };
-
-let cur = {};
-async function enter(id, name, code, bad) {
-  open('<h2>Abriendo…</h2>');
-  const r = await rpc('enter', code ? {p_id: id, p_code: code} : {p_id: id});
-  cur = {id, code: String(r.code || code || '').trim().toUpperCase()};
-  if (r.status === 'need_code' || r.status === 'bad_code') {
-    open(`<h2>Hola, ${esc(name)}</h2><p>Escribe tu código secreto</p>
-      <input id="c" maxlength="8" autocomplete="off" autofocus><br>
-      ${r.status === 'bad_code' ? '<p class="err">Ese código no es el tuyo. Prueba de nuevo.</p>' : ''}
-      <button class="btn" onclick="enter(${id},'${esc(name).replace(/'/g,"\\'")}',document.getElementById('c').value)">Entrar</button>`);
-    $('c').addEventListener('keydown', e => e.key === 'Enter' && $('c').nextElementSibling && enter(id, name, $('c').value));
-  } else if (r.status === 'ok' || r.status === 'nodraw') {
-    if (r.code) open(`<h2>¡Primera vez, ${esc(name)}!</h2><p>Este es tu código secreto. Anótalo: no se vuelve a mostrar y lo necesitas para volver a entrar.</p>
-      <div class="code">${esc(r.code)}</div><br><button class="btn" id="go">Abrir mi regalo</button>`),
-      $('go').onclick = () => card(r);
-    else card(r);
-  } else open('<h2>Algo falló</h2><p>Intenta de nuevo en un momento.</p>');
+function render() {
+  $('nav').innerHTML = Object.entries(TABS).map(([k, v]) => `<button class="${k === tab ? 'on' : ''}" onclick="tab='${k}';note='';render()">${v}</button>`).join('');
+  $('view').innerHTML = {people, assign, codes, quiz, rank, qrs}[tab]();
 }
 
-function card(r) {
-  const top = r.status === 'nodraw'
-    ? '<h2>Aún no hay sorteo</h2><p>Todavía no te asignaron a nadie.</p>'
-    : `<h2>Tu amigo secreto es</h2><div class="who">${esc(r.name)}</div>
-       <p class="lbl">Sus hobbies</p><p>${esc(r.hobbies) || 'Aún no ha escrito nada'}</p>
-       <p class="lbl">Sus intereses</p><p>${esc(r.interests) || 'Aún no ha escrito nada'}</p>`;
-  open(top + `<hr class="sep"><h3>Tu tarjeta</h3>
-    <small>Esto lo verá quien te regale. Escríbelo con cariño y respeto: el admin puede borrar lo que no cumpla.</small>
-    <p class="lbl">Mis hobbies</p><textarea id="mh" maxlength="200" placeholder="Ej: pintar, correr, jugar videojuegos">${esc(r.my_hobbies)}</textarea>
-    <p class="lbl">Mis intereses</p><textarea id="mi" maxlength="200" placeholder="Ej: gatos, café, series de misterio">${esc(r.my_interests)}</textarea>
-    <button class="btn" onclick="saveProfile()">Guardar mi tarjeta</button><p class="ok" id="sv"></p>`);
+/* ---------- Participantes ---------- */
+function people() {
+  return `<p>${P.length} participantes. Los hobbies e intereses los escribe cada persona. Si alguno no cumple las reglas, bórralo con ✕. Los cambios se guardan solos.</p>
+  <table><tr><th>Nombre</th><th>Hobbies</th><th>Intereses</th><th></th></tr>
+  ${P.map(p => `<tr><td><input value="${esc(p.name)}" onchange="upd(${p.id},'name',this.value)"></td>
+    <td><div class="f"><input value="${esc(p.hobbies)}" placeholder="(vacío)" onchange="upd(${p.id},'hobbies',this.value)"><button class="s d" title="Borrar" onclick="clr(${p.id},'hobbies')">✕</button></div></td>
+    <td><div class="f"><input value="${esc(p.interests)}" placeholder="(vacío)" onchange="upd(${p.id},'interests',this.value)"><button class="s d" title="Borrar" onclick="clr(${p.id},'interests')">✕</button></div></td>
+    <td><button class="s d" onclick="del(${p.id})">Borrar</button></td></tr>`).join('')}</table>
+  <p><button onclick="add()">+ Agregar persona</button></p>
+  <h3>Pegar lista completa</h3>
+  <p>Una persona por línea: <b>Nombre | hobbies | intereses</b></p>
+  <textarea id="bulk" placeholder="Ana | pintar, yoga | gatos, K-pop"></textarea>
+  <p><button onclick="bulk()">Agregar todas</button></p>`;
+}
+async function upd(id, f, v) { await q(`participants?id=eq.${id}`, 'PATCH', {[f]: v}); P.find(p => p.id === id)[f] = v; }
+async function clr(id, f) { await upd(id, f, ''); render(); }
+async function del(id) { if (confirm('¿Borrar a esta persona?')) { await q(`participants?id=eq.${id}`, 'DELETE'); load(); } }
+async function add() { await q('participants', 'POST', {name: 'Nuevo'}); load(); }
+async function bulk() {
+  const rows = $('bulk').value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[0])
+    .map(a => ({name: a[0], hobbies: a[1] || '', interests: a[2] || ''}));
+  if (!rows.length) return;
+  await q('participants', 'POST', rows); load();
 }
 
-async function saveProfile() {
-  $('sv').textContent = 'Guardando…';
-  const r = await rpc('save_profile', {p_id: cur.id, p_code: cur.code, p_hobbies: $('mh').value, p_interests: $('mi').value});
-  $('sv').textContent = r.status === 'ok' ? 'Guardado ✓' : 'No se pudo guardar. Vuelve a entrar con tu código.';
+/* ---------- Asignaciones ---------- */
+function check() {
+  const cnt = {}; Object.values(G).forEach(v => v && (cnt[v] = (cnt[v] || 0) + 1));
+  const self = P.filter(p => G[p.id] === p.id), dup = P.filter(p => cnt[p.id] > 1),
+        noGift = P.filter(p => !G[p.id]), noRecv = P.filter(p => !cnt[p.id]);
+  return {cnt, self, dup, noGift, noRecv, ok: !(self.length || dup.length || noGift.length || noRecv.length)};
 }
-init();
+function assign() {
+  const c = check(), names = a => a.map(p => esc(p.name)).join(', ');
+  const msgs = [];
+  if (c.self.length) msgs.push(`Se tocan a sí mismos: ${names(c.self)}`);
+  if (c.dup.length) msgs.push(`Les regalan 2 o más personas: ${names(c.dup)}`);
+  if (c.noGift.length) msgs.push(`Sin asignar (no regalan a nadie): ${names(c.noGift)}`);
+  if (c.noRecv.length) msgs.push(`Nadie les regala: ${names(c.noRecv)}`);
+  return `<p>Para cada persona, elige a quién le regala.</p>
+  <table><tr><th>Persona</th><th>Le regala a</th></tr>
+  ${P.map(p => `<tr class="${G[p.id] === p.id || c.cnt[G[p.id]] > 1 ? 'bad' : ''}"><td>${esc(p.name)}</td>
+    <td><select onchange="G[${p.id}]=+this.value||null;render()"><option value="">—</option>
+    ${P.map(o => `<option value="${o.id}" ${G[p.id] === o.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select></td></tr>`).join('')}</table>
+  <p class="${c.ok ? 'ok' : 'er'}">${c.ok ? '✔ Todo cuadra: cada persona regala a una y recibe de una.' : msgs.join('<br>')}</p>
+  <button onclick="saveAssign()">Guardar asignaciones</button> <b class="ok">${note}</b>`;
+}
+async function saveAssign() {
+  if (!check().ok && !confirm('Hay errores en las asignaciones. ¿Guardar de todos modos?')) return;
+  await Promise.all(P.map(p => q(`participants?id=eq.${p.id}`, 'PATCH', {gives_to: G[p.id] || null})));
+  note = 'Guardado ✓'; await load();
+}
+
+/* ---------- Códigos ---------- */
+function codes() {
+  const n = P.filter(p => p.code).length;
+  return `<p>${n} de ${P.length} ya entraron y tienen código.</p>
+  <table><tr><th>Nombre</th><th>Código</th><th></th></tr>
+  ${P.map(p => `<tr><td>${esc(p.name)}</td>
+    <td>${p.code ? `<span class="code">${esc(p.code)}</span>` : '<i>aún no ha entrado</i>'}</td>
+    <td>${p.code ? `<button class="s" onclick="copy('${p.code}')">Copiar</button> <button class="s d" onclick="reset(${p.id})">Reiniciar</button>` : ''}</td></tr>`).join('')}</table>
+  <p><small>Reiniciar borra el código: la próxima persona que toque ese regalo generará uno nuevo.</small></p>`;
+}
+const copy = c => navigator.clipboard.writeText(c);
+async function reset(id) { if (confirm('¿Reiniciar el código de esta persona?')) { await q(`participants?id=eq.${id}`, 'PATCH', {code: null}); load(); } }
+
+/* ---------- Juego ---------- */
+function quiz() {
+  return `<p>Cada persona recibe una pregunta. La respuesta es una sola palabra (no importan mayúsculas ni tildes). Los cambios se guardan solos.</p>
+  <table><tr><th>Pregunta</th><th>Respuesta</th><th></th></tr>
+  ${Q.map(x => `<tr><td><input value="${esc(x.question)}" onchange="updQ(${x.id},'question',this.value)"></td>
+    <td><input value="${esc(x.answer)}" onchange="updQ(${x.id},'answer',this.value)"></td>
+    <td><button class="s d" onclick="delQ(${x.id})">Borrar</button></td></tr>`).join('')}</table>
+  <p><button onclick="addQ()">+ Agregar pregunta</button></p>`;
+}
+async function updQ(id, f, v) { await q(`questions?id=eq.${id}`, 'PATCH', {[f]: v.trim()}); Q.find(x => x.id === id)[f] = v.trim(); }
+async function delQ(id) { if (confirm('¿Borrar esta pregunta?')) { await q(`questions?id=eq.${id}`, 'DELETE'); load(); } }
+async function addQ() { await q('questions', 'POST', {question: 'Nueva pregunta', answer: 'respuesta'}); load(); }
+function rank() {
+  return `<p><button onclick="load()">Actualizar</button></p><table><tr><th>#</th><th>Nombre</th><th>QR</th><th>Pregunta</th><th>Reto final</th><th>Total</th></tr>
+  ${R.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td>${x.found}</td><td>${x.quiz}</td><td>${x.final}</td><td><b>${x.total}</b></td></tr>`).join('')}</table>`;
+}
+const link = k => `https://echeverriasecreto.vercel.app/?qr=${k.token}`;
+function qrs() {
+  return `<table><tr><th>QR</th><th>Puntos</th><th>Link</th><th></th></tr>
+  ${K.map(k => `<tr><td>${k.n}</td><td>${k.points}</td><td><small>${link(k)}</small></td><td><button class="s" onclick="copy('${link(k)}')">Copiar</button></td></tr>`).join('')}</table>`;
+}
+
+load();
 </script>
 </body>
 </html>
