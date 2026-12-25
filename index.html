@@ -179,7 +179,7 @@ function scanBox(error) {
   open(`<h2>¡Encontraste un QR!</h2><p>Escribe tu código secreto</p><input id="sc" maxlength="8" autocomplete="off">
     <p class="err">${error || ''}</p><button class="btn" onclick="claim()">Sumar puntos</button>
     <small>Si aún no tienes código, cierra, abre tu regalo y vuelve a escanear.</small>`);
-  $('sc').onkeydown = e => e.key === 'Enter' && claim();
+  $('sc').onkeydown = e => { if (e.key === 'Enter') claim(); };
 }
 async function claim() {
   const code = $('sc').value.trim().toUpperCase();
