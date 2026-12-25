@@ -163,15 +163,15 @@ async function game(fn, extra) {
       ${!g.question ? '<p>Aún no hay preguntas.</p>' : `<p>${esc(g.question)}</p>` + (g.answered
         ? `<p class="${g.correct ? 'ok' : 'err'}">${g.correct ? 'Correcto, +10 puntos' : 'Respuesta incorrecta'}</p>`
         : `<input id="ans" maxlength="40" placeholder="Una palabra"><br><button class="btn" onclick="sendAnswer()">Responder</button>`)}
-      <p class="lbl">Reto final: ¿quién te regala? (15 pts, un solo intento)</p>
-      ${g.guess ? `<p>Elegiste a <b>${esc(g.guess)}</b>. ${!g.accepted ? 'Acércate y pídele que acepte en su tarjeta.' : g.win ? '¡Acertaste! +15 puntos' : 'Respondió, pero no era tu amigo secreto.'}</p>`
-        : `<p>Acércate a quien creas y envíale tu petición.</p><select id="gs"><option value="">Elige una persona</option>${g.people.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="btn" onclick="sendGuess()">Enviar petición</button>`}
-      ${g.requests.map(p => `<p><b>${esc(p.name)}</b> cree que tú le regalas.</p><button class="btn" onclick="game('g_accept',{p_from:${p.id}})">Aceptar petición</button>`).join('')}
+      <p class="lbl">Reto final: ¿quién te regala? (15 pts, 2 intentos)</p>
+      ${g.win ? `<p class="ok">¡Acertaste! Te regala ${esc(g.guess)}. +15 puntos</p>`
+        : (g.guess ? `<p class="err">No es ${esc(g.guess)}.</p>` : '') + (g.tries >= 2 ? '<p>Ya usaste tus 2 intentos.</p>'
+        : `<p>Te quedan ${2 - g.tries}.</p><select id="gs"><option value="">Elige una persona</option>${g.people.filter(p => p.name !== g.guess).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="btn" onclick="sendGuess()">Adivinar</button>`)}
       <br><button class="x" onclick="game()">Actualizar</button>`;
   } catch (e) { if ($('game')) $('game').textContent = 'No se pudo cargar el juego. Cierra y vuelve a entrar.'; }
 }
 const sendAnswer = () => { const v = $('ans').value.trim(); if (v && confirm('Solo tienes un intento. ¿Enviar "' + v + '"?')) game('g_answer', {p_answer: v}); };
-const sendGuess = () => { const v = +$('gs').value; if (v && confirm('Solo puedes elegir una vez. ¿Enviar la petición?')) game('g_guess', {p_target: v}); };
+const sendGuess = () => { const v = +$('gs').value; if (v && confirm('¿Usar un intento con esta persona?')) game('g_guess', {p_target: v}); };
 
 /* ---------- Escaneo de QR ---------- */
 const QR = new URLSearchParams(location.search).get('qr');
